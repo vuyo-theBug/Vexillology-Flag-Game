@@ -1,0 +1,219 @@
+object Form4: TForm4
+  Left = 0
+  Top = 0
+  Caption = 'Form4'
+  ClientHeight = 568
+  ClientWidth = 820
+  Position = Designed
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object Label1: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 8.000000000000000000
+    Position.Y = 8.000000000000000000
+    Size.Width = 265.000000000000000000
+    Size.Height = 57.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 36.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'LEVEL : HARD'
+    TabOrder = 0
+  end
+  object Label2: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 224.000000000000000000
+    Position.Y = 81.000000000000000000
+    Size.Width = 161.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'QUESTION'
+    TabOrder = 1
+  end
+  object Label3: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 568.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 81.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'POINTS :'
+    TabOrder = 2
+  end
+  object hPointsLabel: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 657.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 56.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    TabOrder = 3
+  end
+  object Label4: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 692.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 120.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = '/150'
+    TabOrder = 4
+  end
+  object flagsImage: TImage
+    MultiResBitmap = <
+      item
+      end>
+    Position.X = 240.000000000000000000
+    Position.Y = 137.000000000000000000
+    Size.Width = 265.000000000000000000
+    Size.Height = 160.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object hQuestionLabel: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 24.000000000000000000
+    Position.Y = 305.000000000000000000
+    Size.Width = 777.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 20.000000000000000000
+    TextSettings.Font.StyleExt = {00060000000000000004000000}
+    Text = 'hQuestionLabel'
+    TabOrder = 6
+  end
+  object hRadioButton1: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 24.000000000000000000
+    Position.Y = 354.000000000000000000
+    Size.Width = 169.000000000000000000
+    Size.Height = 33.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 7
+    Text = 'hRadioButton1'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = hRadioButton1Change
+  end
+  object hRadioButton2: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 560.000000000000000000
+    Position.Y = 354.000000000000000000
+    Size.Width = 153.000000000000000000
+    Size.Height = 35.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 8
+    Text = 'hRadioButton2'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = hRadioButton2Change
+  end
+  object hRadioButton3: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 24.000000000000000000
+    Position.Y = 395.000000000000000000
+    Size.Width = 145.000000000000000000
+    Size.Height = 33.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 9
+    Text = 'hRadioButton3'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = hRadioButton3Change
+  end
+  object hRadioButton4: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 560.000000000000000000
+    Position.Y = 388.000000000000000000
+    Size.Width = 145.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 10
+    Text = 'hRadioButton4'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = hRadioButton4Change
+  end
+  object hConfirmButton: TButton
+    StyledSettings = [Family, FontColor]
+    Position.X = 312.000000000000000000
+    Position.Y = 432.000000000000000000
+    Size.Width = 177.000000000000000000
+    Size.Height = 57.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 11
+    Text = 'CONFIRM'
+    TextSettings.Font.Size = 20.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    OnClick = hConfirmButtonClick
+  end
+  object Panel1: TPanel
+    Position.X = 8.000000000000000000
+    Position.Y = 504.000000000000000000
+    Size.Width = 804.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 12
+    object hAnswerLabel: TLabel
+      StyledSettings = [Family, FontColor]
+      Position.X = 8.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 788.000000000000000000
+      Size.Height = 40.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 18.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TabOrder = 0
+    end
+  end
+  object hqNumber: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 380.000000000000000000
+    Position.Y = 88.000000000000000000
+    Size.Width = 53.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'hqNumber'
+    TabOrder = 13
+  end
+  object Label5: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 424.000000000000000000
+    Position.Y = 88.000000000000000000
+    Size.Width = 105.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'OF 10'
+    TabOrder = 14
+  end
+  object Panel2: TPanel
+    Position.X = 576.000000000000000000
+    Position.Y = 57.000000000000000000
+    Size.Width = 153.000000000000000000
+    Size.Height = 49.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 16
+    object TimerLabel: TLabel
+      StyledSettings = [Family, FontColor]
+      Size.Width = 153.000000000000000000
+      Size.Height = 49.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 24.000000000000000000
+      TextSettings.Font.StyleExt = {00090000000200000004000000}
+      TabOrder = 1
+    end
+  end
+  object Timer1: TTimer
+    OnTimer = Timer1Timer
+    Left = 640
+    Top = 120
+  end
+end

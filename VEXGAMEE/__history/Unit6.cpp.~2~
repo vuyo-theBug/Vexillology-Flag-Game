@@ -1,0 +1,98 @@
+//---------------------------------------------------------------------------
+#include <fmx.h>
+#pragma hdrstop
+
+#include "Unit6.h"
+#include <cstdlib>
+#include <ctime>
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.fmx"
+TForm6 *Form6;
+
+struct aQuestion {
+	String country;
+	String continent;
+};
+
+aQuestion myQuestions[30] = {
+	{"Australia", "Oceania"},
+	{"Brazil", "South America"},
+	{"Canada", "North America"},
+	{ "United States","North America"},
+	{"Mexico", "North America"},
+	{"Argentina", "South America"},
+	{"Colombia", "South America"},
+	{"Peru", "South America"},
+	{"United Kingdom", "Europe"},
+	{"Germany", "Europe"},
+	{"France", "Europe"},
+	{"Italy", "Europe"},
+	{"Spain", "Europe"},
+	{"Russia", "Europe"},
+	{"China", "Asia"},
+	{"India", "Asia"},
+	{"Japan", "Asia"},
+	{"South Korea", "Asia"},
+	{"New Zealand", "Oceania"},
+	{"South Africa", "Africa"},
+	{"Nigeria", "Africa"},
+	{"Egypt", "Africa"},
+	{"Kenya", "Africa"},
+	{"Saudi Arabia", "Asia"},
+	{"Iran", "Asia"},
+	{"Turkey", "Asia"},
+	{"Egypt", "Africa"},
+	{"Nigeria", "Africa"},
+	{"Pakistan", "Asia"},
+	{"Indonesia", "Asia"}
+};
+
+int myscore = 0;
+int myquestionsAsked = 0;
+int totalQuestions = 10;
+//---------------------------------------------------------------------------
+__fastcall TForm6::TForm6(TComponent* Owner)
+	: TForm(Owner)
+{
+    srand(time(0));
+	AskNewQuestion();
+}
+//---------------------------------------------------------------------------
+void __fastcall TForm6::ConfirmerClick(TObject *Sender)
+{
+    String playerAnswer = Edit1->Text;
+	String mycorrectAnswer = myQuestions[myquestionsAsked].continent;
+
+    if (playerAnswer == mycorrectAnswer) {
+        myscore++;
+        Label2->Text = "Correct!";
+    } else {
+        Label2->Text = "Wrong! The correct answer is: " + mycorrectAnswer;
+    }
+
+    myquestionsAsked++;
+	if (myquestionsAsked == totalQuestions) {
+        // Show the final score
+        ShowMessage("Game over! Your score: " + IntToStr(myscore));
+
+        myscore = 0;
+        myquestionsAsked = 0;
+        Label2->Text = "";
+        Edit1->Text = "";
+    } else {
+        // Ask a new random question
+		AskNewQuestion();
+    }
+
+    // Update the score label
+	Label3->Text = IntToStr(myscore);
+}
+
+void __fastcall TForm6::AskNewQuestion()
+{
+    int randomIndex = rand() % 30;
+	TitleLabel->Text = "Which continent is " + myQuestions[randomIndex].country + " from?";
+    Edit1->Text = "";
+	Confirmer->Text = "CONFIRM";
+}

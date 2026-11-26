@@ -1,0 +1,198 @@
+#include <fmx.h>
+#include <ctime>
+#pragma hdrstop
+#include <vector>
+#include <string>
+#include <queue>
+#include <random>
+#include <algorithm>
+#include <FMX.Objects.hpp>
+#include <chrono>
+
+#include "Unit4.h"
+
+//---------------------------------------------------------------------------
+#pragma package(smart_init)
+#pragma resource "*.fmx"
+
+hQuestion::hQuestion() {}
+
+hQuestion::hQuestion(std::string htext, std::string hans1, std::string hans2, std::string hans3, std::string hans4, int hcorrectAns, std::string himg) {
+    hText = htext;
+    hAnswer1 = hans1;
+    hAnswer2 = hans2;
+    hAnswer3 = hans3;
+    hAnswer4 = hans4;
+    hCorrectAnswer = hcorrectAns;
+    himage = himg;
+}
+
+std::vector<hQuestion> hardQuestions() {
+    hQuestion questionArray[] = {
+        hQuestion("Which country does this flag belong to?", "Antwerp", "Albania", "Belize", "Bermuda", 2, "Albania.jpg"),
+        hQuestion("Which country does this flag belong to?", "Belize", "Antwerp", "Bhutan", "Dominica", 1, "Belize.jpg"),
+        hQuestion("Which country does this flag belong to?", "Germany", "Austria", "Switzerland", "Netherlands", 4, "Netherlands.jpg"),
+        hQuestion("Which country does this flag belong to?", "Russia", "Ukraine", "Kiribati", "Czech Republic", 3, "Kiribati.jpg"),
+        hQuestion("Which country does this flag belong to?", "India", "Pakistan", "Mozambique", "Sri Lanka", 3, "Mozambique.jpg"),
+        hQuestion("Which country does this flag belong to?", "Saudi Arabia", "Kyrgyzstan", "Qatar", "Kuwait", 2, "Kyrgyzstan.jpg"),
+        hQuestion("Which country does this flag belong to?", "South Africa", "Nigeria", "Lebanon", "Kenya", 3, "Lebanon.jpg"),
+        hQuestion("Which country does this flag belong to?", "Switzerland", "Germany", "Austria", "Sicily", 4, "Sicily.jpg"),
+        hQuestion("Which country does this flag belong to?", "Pakistan", "India", "Somalia", "Afghanistan", 3, "Somalia.jpg"),
+        hQuestion("Which country does this flag belong to?", "South Korea", "North Korea", "Japan", "China", 1, "SK.jpg"),
+        hQuestion("Which country does this flag belong to?", "Somalia", "Guam", "Japan", "Saudi Arabia", 2, "Guam.jpg"),
+        hQuestion("Which country does this flag belong to?", "West African", "Pakistan", "Haiti", "Cambodia", 3, "Haiti.jpg"),
+        hQuestion("Which country does this flag belong to?", "Kazakhstan", "Bhutan", "Haiti", "Dominica", 1, "Kazakhstan.jpg"),
+        hQuestion("Which country does this flag belong to?", "Bermuda", "U.S Virgin Islands", "Dominica", "North Caucasian Emirates", 4, "NCE.jpg"),
+        hQuestion("Which country does this flag belong to?", "Sicily", "Kazakhstan", "United Arab Emirates", "Guam", 3, "UAE.jpg")
+    };
+
+    std::vector<hQuestion> questions(questionArray, questionArray + sizeof(questionArray) / sizeof(questionArray[0]));
+    unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
+    std::shuffle(questions.begin(), questions.end(), std::default_random_engine(seed));
+    return questions;
+}
+
+//---------------------------------------------------------------------------
+TForm4* Form4;
+
+//---------------------------------------------------------------------------
+__fastcall TForm4::TForm4(TComponent* Owner) : TForm(Owner),
+    hmaxQuestions(10), hquestionNumber(1), hpoints(0)
+{
+    hquestions = hardQuestions();
+    hcurrentQuestion = hquestions.front();
+
+    hQuestionLabel->Text = hcurrentQuestion.hText.c_str();
+    hRadioButton1->Text = hcurrentQuestion.hAnswer1.c_str();
+    hRadioButton2->Text = hcurrentQuestion.hAnswer2.c_str();
+    hRadioButton3->Text = hcurrentQuestion.hAnswer3.c_str();
+    hRadioButton4->Text = hcurrentQuestion.hAnswer4.c_str();
+    flagsImage->Bitmap->LoadFromFile(ExtractFilePath(ParamStr(0)) + hcurrentQuestion.himage.c_str());
+    hquestions.erase(hquestions.begin());
+    hPointsLabel->Text = IntToStr(hpoints);
+    hqNumber->Text = IntToStr(hquestionNumber);
+
+    // Disable ConfirmButton initially
+    hConfirmButton->Enabled = false;
+}
+
+//---------------------------------------------------------------------------
+
+void __fastcall TForm4::hRadioButton1Change(TObject* Sender)
+{
+    hselectedAnswer = 1;
+    hConfirmButton->Enabled = true;
+}
+
+//---------------------------------------------------------------------------
+
+void __fastcall TForm4::hRadioButton2Change(TObject* Sender)
+{
+    hselectedAnswer = 2;
+    hConfirmButton->Enabled = true;
+}
+
+//---------------------------------------------------------------------------
+
+void __fastcall TForm4::hRadioButton3Change(TObject* Sender)
+{
+    hselectedAnswer = 3;
+    hConfirmButton->Enabled = true;
+}
+
+//---------------------------------------------------------------------------
+
+void __fastcall TForm4::hRadioButton4Change(TObject* Sender)
+{
+    hselectedAnswer = 4;
+    hConfirmButton->Enabled = true;
+}
+
+//---------------------------------------------------------------------------
+
+void __fastcall TForm4::hConfirmButtonClick(TObject* Sender)
+{
+    if (hConfirmButton->Text == "CONFIRM") {
+        if ((hRadioButton1->IsChecked && hselectedAnswer == hcurrentQuestion.hCorrectAnswer) ||
+            (hRadioButton2->IsChecked && hselectedAnswer == hcurrentQuestion.hCorrectAnswer) ||
+            (hRadioButton3->IsChecked && hselectedAnswer == hcurrentQuestion.hCorrectAnswer) ||
+            (hRadioButton4->IsChecked && hselectedAnswer == hcurrentQuestion.hCorrectAnswer)) {
+            hpoints += 15;
+            hquestionNumber++;
+            hPointsLabel->Text = IntToStr(hpoints);
+            hqNumber->Text = IntToStr(hquestionNumber);
+            hAnswerLabel->Text = "CORRECT";
+        } else if (hselectedAnswer == 0) {
+            switch (hcurrentQuestion.hCorrectAnswer) {
+                case 1:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer1.c_str();
+                    break;
+                case 2:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer2.c_str();
+                    break;
+                case 3:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer3.c_str();
+                    break;
+                case 4:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer4.c_str();
+                    break;
+            }
+        } else {
+            hpoints -= 10;  // Subtract 10 points for incorrect answer
+            if (hpoints < 0) {
+                hpoints = 0;  // Reset points to 0 if they go below 0
+            }
+            hPointsLabel->Text = IntToStr(hpoints);
+            hquestionNumber++;
+            hqNumber->Text = IntToStr(hquestionNumber);
+
+            // Display the correct answer
+            switch (hcurrentQuestion.hCorrectAnswer) {
+                case 1:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer1.c_str();
+                    break;
+                case 2:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer2.c_str();
+                    break;
+                case 3:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer3.c_str();
+                    break;
+                case 4:
+                    hAnswerLabel->Text = hcurrentQuestion.hAnswer4.c_str();
+                    break;
+            }
+        }
+        hConfirmButton->Text = "NEXT";
+    } else if (hConfirmButton->Text == "NEXT") {
+        if (hquestionNumber <= hmaxQuestions) {
+            if (hquestions.size() > 0 && hpoints < hmaxQuestions * 10) {
+                hcurrentQuestion = hquestions.front();
+
+                hQuestionLabel->Text = hcurrentQuestion.hText.c_str();
+                hRadioButton1->Text = hcurrentQuestion.hAnswer1.c_str();
+                hRadioButton2->Text = hcurrentQuestion.hAnswer2.c_str();
+                hRadioButton3->Text = hcurrentQuestion.hAnswer3.c_str();
+                hRadioButton4->Text = hcurrentQuestion.hAnswer4.c_str();
+                flagsImage->Bitmap->LoadFromFile(ExtractFilePath(ParamStr(0)) + hcurrentQuestion.himage.c_str());
+
+                hquestions.erase(hquestions.begin());
+                hRadioButton1->IsChecked = false;
+                hRadioButton2->IsChecked = false;
+                hRadioButton3->IsChecked = false;
+                hRadioButton4->IsChecked = false;
+                hAnswerLabel->Text = "";
+                hConfirmButton->Text = "CONFIRM";
+                hqNumber->Text = IntToStr(hquestionNumber);
+
+                // Disable ConfirmButton for the next question until a choice is selected
+                hConfirmButton->Enabled = false;
+            } else {
+                hConfirmButton->Text = "END";
+                //Form4->Show();
+            }
+        } else {
+            hConfirmButton->Enabled = false;
+            //Form4->Show();
+        }
+    }
+}

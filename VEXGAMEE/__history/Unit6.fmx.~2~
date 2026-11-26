@@ -1,0 +1,44 @@
+object Form6: TForm6
+  Left = 0
+  Top = 0
+  Caption = 'Form6'
+  ClientHeight = 552
+  ClientWidth = 820
+  Position = Designed
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object Label1: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 248.000000000000000000
+    Position.Y = 8.000000000000000000
+    Size.Width = 345.000000000000000000
+    Size.Height = 81.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 72.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'GUESSER'
+    TabOrder = 0
+  end
+  object QuestionLabel: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 16.000000000000000000
+    Position.Y = 136.000000000000000000
+    Size.Width = 796.000000000000000000
+    Size.Height = 49.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00060000000100000004000000}
+    Text = 'QuestionLabel'
+    TabOrder = 2
+  end
+  object Panel1: TPanel
+    Position.X = 16.000000000000000000
+    Position.Y = 193.000000000000000000
+    Size.Width = 785.000000000000000000
+    Size.Height = 88.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+  end
+end

@@ -1,0 +1,169 @@
+object Form2: TForm2
+  Left = 0
+  Top = 0
+  Caption = 'Form2'
+  ClientHeight = 568
+  ClientWidth = 820
+  Position = Designed
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  DesignerMasterStyle = 0
+  object Label1: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 8.000000000000000000
+    Position.Y = 8.000000000000000000
+    Size.Width = 313.000000000000000000
+    Size.Height = 65.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 48.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'LEVEL : EASY'
+    TabOrder = 0
+  end
+  object Label2: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 271.000000000000000000
+    Position.Y = 81.000000000000000000
+    Size.Width = 153.000000000000000000
+    Size.Height = 49.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'QUESTION'
+    TabOrder = 1
+  end
+  object QuestionLabel: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 16.000000000000000000
+    Position.Y = 305.000000000000000000
+    Size.Width = 796.000000000000000000
+    Size.Height = 41.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 20.000000000000000000
+    TextSettings.Font.StyleExt = {00060000000100000004000000}
+    Text = 'QuestionLabel'
+    TabOrder = 2
+  end
+  object RadioButton1: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 8.000000000000000000
+    Position.Y = 354.000000000000000000
+    Size.Width = 129.000000000000000000
+    Size.Height = 25.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    Text = 'RadioButton1'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = RadioButton1Change
+  end
+  object RadioButton2: TRadioButton
+    StyledSettings = [Family, Style, FontColor]
+    Position.X = 576.000000000000000000
+    Position.Y = 354.000000000000000000
+    TabOrder = 4
+    Text = 'RadioButton2'
+    TextSettings.Font.Size = 18.000000000000000000
+    OnChange = RadioButton2Change
+  end
+  object ConfirmButton: TButton
+    StyledSettings = [Family, FontColor]
+    Position.X = 352.000000000000000000
+    Position.Y = 400.000000000000000000
+    Size.Width = 137.000000000000000000
+    Size.Height = 57.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 5
+    Text = 'CONFIRM'
+    TextSettings.Font.Size = 26.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    OnClick = ConfirmButtonClick
+  end
+  object Panel1: TPanel
+    Position.X = 16.000000000000000000
+    Position.Y = 480.000000000000000000
+    Size.Width = 785.000000000000000000
+    Size.Height = 64.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 6
+    object AnswerLabel: TLabel
+      StyledSettings = [Family, FontColor]
+      Position.X = 8.000000000000000000
+      Position.Y = 8.000000000000000000
+      Size.Width = 769.000000000000000000
+      Size.Height = 48.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 18.000000000000000000
+      TextSettings.Font.StyleExt = {00060000000000000004000000}
+      TabOrder = 0
+    end
+  end
+  object Label3: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 544.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 89.000000000000000000
+    Size.Height = 33.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'POINTS :'
+    TabOrder = 7
+  end
+  object PointsLabel: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 631.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 65.000000000000000000
+    Size.Height = 33.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    TabOrder = 8
+  end
+  object Label4: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 673.000000000000000000
+    Position.Y = 24.000000000000000000
+    Size.Width = 64.000000000000000000
+    Size.Height = 33.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 18.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = '/50'
+    TabOrder = 9
+  end
+  object qNumber: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 432.000000000000000000
+    Position.Y = 81.000000000000000000
+    Size.Width = 49.000000000000000000
+    Size.Height = 49.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    TabOrder = 10
+  end
+  object Image1: TImage
+    MultiResBitmap = <
+      item
+      end>
+    Position.X = 296.000000000000000000
+    Position.Y = 122.000000000000000000
+    Size.Width = 209.000000000000000000
+    Size.Height = 159.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object Label5: TLabel
+    StyledSettings = [Family, FontColor]
+    Position.X = 465.000000000000000000
+    Position.Y = 81.000000000000000000
+    Size.Width = 88.000000000000000000
+    Size.Height = 49.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.Font.StyleExt = {00090000000100000004000000}
+    Text = 'OF 10'
+    TabOrder = 13
+  end
+end
